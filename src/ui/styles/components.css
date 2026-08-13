@@ -1,0 +1,242 @@
+/* ─────────────────────────────────────────────────────────
+   Component Styles — Neobrutalism
+   ───────────────────────────────────────────────────────── */
+
+/* ─── Input Area ─────────────────────────────────────────── */
+.todo-input-area {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.todo-input {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+  transition: box-shadow 0.1s, transform 0.1s;
+  min-height: 44px;
+}
+
+.todo-input::placeholder {
+  color: var(--color-muted);
+  font-weight: var(--font-weight-normal);
+}
+
+.todo-input:focus {
+  box-shadow: var(--shadow-md);
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ─── Buttons ────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  min-height: 44px;
+  min-width: 44px;
+  transition: box-shadow 0.1s, transform 0.1s;
+  user-select: none;
+}
+
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-sm);
+}
+
+.btn-filter {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.btn-filter.active {
+  background: var(--color-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-filter:hover:not(.active) {
+  background: var(--color-accent);
+  transform: translate(1px, 1px);
+}
+
+/* ─── Stats ──────────────────────────────────────────────── */
+.todo-stats {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+.stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-accent);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.stat-badge__count {
+  font-weight: var(--font-weight-black);
+  font-size: var(--font-size-lg);
+}
+
+/* ─── Filter Bar ─────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-sm);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ─── Error Banner ───────────────────────────────────────── */
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-danger);
+  color: #fff;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.error-banner[hidden] {
+  display: none;
+}
+
+.error-banner__msg {
+  flex: 1;
+}
+
+.error-banner__dismiss {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-black);
+  line-height: 1;
+  min-height: 32px;
+  min-width: 32px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.error-banner__dismiss:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ─── Todo List ──────────────────────────────────────────── */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.todo-list__empty {
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  color: var(--color-muted);
+  font-weight: var(--font-weight-bold);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+/* ─── Todo Item ──────────────────────────────────────────── */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+
+.todo-item:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-md);
+}
+
+.todo-item.completed {
+  background: var(--color-accent);
+}
+
+.todo-item__checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.todo-item__text {
+  flex: 1;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  word-break: break-word;
+}
+
+.todo-item.completed .todo-item__text {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.todo-item__delete {
+  flex-shrink: 0;
+}

@@ -1,0 +1,76 @@
+/* ─────────────────────────────────────────────────────────
+   Responsive Styles
+   Breakpoints: 320px, 768px, 1024px, 1440px
+   ───────────────────────────────────────────────────────── */
+
+/* ─── 320px — Mobile kecil (default) ────────────────────── */
+@media (max-width: 480px) {
+  #app {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .app-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .todo-input-area {
+    flex-direction: column;
+  }
+
+  .todo-input-area .btn-primary {
+    width: 100%;
+  }
+
+  .todo-stats {
+    justify-content: center;
+  }
+
+  .filter-bar {
+    justify-content: center;
+  }
+
+  .todo-item {
+    padding: var(--space-sm);
+  }
+}
+
+/* ─── 768px — Tablet ─────────────────────────────────────── */
+@media (min-width: 768px) {
+  #app {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .todo-input-area {
+    flex-direction: row;
+  }
+
+  .todo-item {
+    padding: var(--space-md);
+  }
+}
+
+/* ─── 1024px — Desktop ───────────────────────────────────── */
+@media (min-width: 1024px) {
+  #app {
+    padding: var(--space-xl) 0;
+  }
+}
+
+/* ─── 1440px — Wide screen ───────────────────────────────── */
+@media (min-width: 1440px) {
+  :root {
+    --font-size-base: 18px;
+    --font-size-lg:   22px;
+  }
+
+  #app {
+    max-width: 760px;
+  }
+}
+
+/* ─── Reduced motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+  }
+}

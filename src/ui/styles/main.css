@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap');
+
+/* ─────────────────────────────────────────────────────────
+   CSS Custom Properties — Neobrutalism Design System
+   ───────────────────────────────────────────────────────── */
+:root {
+  /* Warna */
+  --color-bg:        #FFFBF0;
+  --color-surface:   #FFFFFF;
+  --color-primary:   #FF6B35;
+  --color-secondary: #4ECDC4;
+  --color-accent:    #FFE66D;
+  --color-danger:    #FF4444;
+  --color-success:   #06D6A0;
+  --color-text:      #1A1A1A;
+  --color-border:    #000000;
+  --color-muted:     #6B6B6B;
+
+  /* Border */
+  --border-width: 2px;
+  --border:       var(--border-width) solid var(--color-border);
+
+  /* Hard shadows (tanpa blur) */
+  --shadow-sm:      3px 3px 0 #000;
+  --shadow-md:      4px 4px 0 #000;
+  --shadow-lg:      6px 6px 0 #000;
+  --shadow-pressed: 1px 1px 0 #000;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+
+  /* Typography */
+  --font-family:        'Space Grotesk', system-ui, sans-serif;
+  --font-size-sm:       14px;
+  --font-size-base:     16px;
+  --font-size-lg:       20px;
+  --font-size-xl:       28px;
+  --font-size-2xl:      36px;
+  --font-weight-normal: 400;
+  --font-weight-bold:   700;
+  --font-weight-black:  900;
+
+  /* Border radius — minimal */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+/* ─── Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-normal);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100dvh;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-weight: var(--font-weight-black);
+  line-height: 1.1;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: var(--font-weight-bold);
+}
+
+input {
+  font-family: inherit;
+}
+
+/* ─── Layout ─────────────────────────────────────────────── */
+#app {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.app-header {
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.app-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-black);
+  letter-spacing: -1px;
+  display: inline-block;
+  background: var(--color-accent);
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+}
